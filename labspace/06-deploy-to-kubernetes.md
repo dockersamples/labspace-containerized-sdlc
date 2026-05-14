@@ -47,7 +47,7 @@ Kubernetes manifests are YAML files that declare the desired state of your clust
         spec:
           containers:
             - name: postgres
-              image: postgres:18-alpine
+              image: postgres:$$postgresImageTag$$
               env:
                 - name: POSTGRES_DB
                   value: taskflow
@@ -207,10 +207,10 @@ The app is running — but right now you'd have to re-run `kubectl apply` manual
 
         steps:
           - name: Checkout code
-            uses: actions/checkout@v4
+            uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
           - name: Set up Node.js
-            uses: actions/setup-node@v4
+            uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
             with:
               node-version: '24'
 
@@ -221,22 +221,22 @@ The app is running — but right now you'd have to re-run `kubectl apply` manual
             run: npm test
 
           - name: Set up Docker Buildx
-            uses: docker/setup-buildx-action@v3
+            uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4.0.0
             with:
-              config-inline: |
+              buildkitd-config-inline: |
                 # Skip TLS verification for the lab's local registry — not needed for real registries
                 [registry."registry.dockerlabs.xyz"]
                   insecure = true
 
           - name: Log in to container registry
-            uses: docker/login-action@v3
+            uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121 # v4.1.0
             with:
               registry: ${{ secrets.DOCKER_REGISTRY }}
               username: ${{ secrets.DOCKER_USERNAME }}
               password: ${{ secrets.DOCKER_PASSWORD }}
 
           - name: Build and push container image
-            uses: docker/build-push-action@v5
+            uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
             with:
               push: true
               target: production
@@ -248,13 +248,13 @@ The app is running — but right now you'd have to re-run `kubectl apply` manual
 
         steps:
           - name: Checkout code
-            uses: actions/checkout@v4
+            uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
           - name: Set up kubectl
-            uses: azure/setup-kubectl@v4
+            uses: azure/setup-kubectl@829323503d1be3d00ca8346e5391ca0b07a9ab0d # v5.1.0
 
           - name: Set kubectl context
-            uses: azure/k8s-set-context@v4
+            uses: azure/k8s-set-context@89b837d75b40a7bd2ddafde837473c212db8b313 # v5.0.0
             with:
               kubeconfig: ${{ secrets.KUBECONFIG }}
 

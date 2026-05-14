@@ -20,7 +20,7 @@ The application itself will run natively with `node src/app.js`, connecting to t
     ```yaml save-as=compose.yaml
     services:
       db:
-        image: postgres:18-alpine
+        image: postgres:$$postgresImageTag$$
         ports:
           - "5432:5432"
         environment:
@@ -33,10 +33,10 @@ The application itself will run natively with `node src/app.js`, connecting to t
           timeout: 5s
           retries: 5
         volumes:
-          - db_data:/var/lib/postgresql/data
+          - db_data:/var/lib/postgresql
 
       adminer:
-        image: adminer
+        image: adminer:$$adminerImageTag$$
         ports:
           - "8081:8080"
         environment:
@@ -128,12 +128,11 @@ Adminer gives you a visual view of the database — no local Postgres tools need
     | Password | `postgres` |
     | Database | `taskflow` |
 
-    Click **tasks** in the left panel to see the rows you just created through the API.
+    Click **select** next to **tasks** in the left panel to see the rows you just created through the API.
 
 9. Try deleting a task via the API and refreshing Adminer — you'll see the row disappear in real time.
 
     ```bash terminal-id=shell
-    # Replace 1 with the actual task ID from your task list
     curl -s -X DELETE http://localhost:3000/api/tasks/1
     ```
 

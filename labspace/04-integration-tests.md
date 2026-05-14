@@ -16,7 +16,7 @@ sequenceDiagram
     participant A as App
 
     T->>TC: new PostgreSqlContainer().start()
-    TC->>D: docker run postgres:18-alpine
+    TC->>D: docker run postgres:$$postgresImageTag$$
     D-->>TC: container ready (port 54321)
     TC-->>T: connection details
     T->>A: set DB_HOST/PORT env vars
@@ -58,7 +58,7 @@ The starter project only ships with runtime dependencies. Testcontainers is a de
     before(async () => {
       // Start a fresh PostgreSQL container for this test run
       console.log('Starting PostgreSQL container...');
-      container = await new PostgreSqlContainer('postgres:18-alpine').start();
+      container = await new PostgreSqlContainer('postgres:$$postgresImageTag$$').start();
 
       // Point the app at the test container
       process.env.DB_HOST = container.getHost();
@@ -142,7 +142,7 @@ The starter project only ships with runtime dependencies. Testcontainers is a de
     ```
 
     Take a moment to read through the `before` hook. Notice:
-    - A `PostgreSqlContainer` is started using the exact same `postgres:18-alpine` image you used in Compose.
+    - A `PostgreSqlContainer` is started using the exact same `postgres:$$postgresImageTag$$` image you used in Compose.
     - The connection details are read directly from the container object (`getHost()`, `getMappedPort()`, etc.) and written into `process.env`.
     - Because `src/db.js` creates its connection pool lazily (only when the first query is executed), setting `process.env` *before* the first DB call is all that's needed.
 
@@ -153,7 +153,7 @@ The starter project only ships with runtime dependencies. Testcontainers is a de
     ```
 
     > [!NOTE]
-    > The first run pulls the `postgres:18-alpine` image if it isn't cached yet. Subsequent runs are much faster.
+    > The first run pulls the `postgres:$$postgresImageTag$$` image if it isn't cached yet. Subsequent runs are much faster.
 
     You should see output similar to:
     ```plaintext no-copy-button

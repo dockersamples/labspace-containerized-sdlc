@@ -40,7 +40,7 @@ The application runs identically in every environment because the container imag
 
 ### 🔒 Consistency
 
-Your dev environment (`compose.yaml`) used `postgres:18-alpine`. Your tests (Testcontainers) used `postgres:18-alpine`. Your production deployment (`k8s/postgres.yaml`) used `postgres:18-alpine`. The database your code runs against is identical everywhere.
+Your dev environment (`compose.yaml`) used `postgres:$$postgresImageTag$$`. Your tests (Testcontainers) used `postgres:$$postgresImageTag$$`. Your production deployment (`k8s/postgres.yaml`) used `postgres:$$postgresImageTag$$`. The database your code runs against is identical everywhere.
 
 This is more than a convenience — it eliminates an entire class of bugs that only surface in production because the environment was slightly different.
 

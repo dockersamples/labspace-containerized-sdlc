@@ -22,7 +22,7 @@ The existing `Dockerfile` builds a lean production image. You'll add a `developm
 
     ```dockerfile save-as=Dockerfile
     # Development stage — includes devDependencies for hot-reloading with nodemon
-    FROM node:24-alpine AS development
+    FROM node:$$nodeImageTag$$ AS development
     WORKDIR /app
     COPY package*.json ./
     RUN npm ci
@@ -30,7 +30,7 @@ The existing `Dockerfile` builds a lean production image. You'll add a `developm
     CMD ["npx", "nodemon", "src/app.js"]
 
     # Production stage — lean image with only runtime dependencies
-    FROM node:24-alpine AS production
+    FROM node:$$nodeImageTag$$ AS production
     WORKDIR /app
     COPY package*.json ./
     RUN npm ci --omit=dev
@@ -70,7 +70,7 @@ The existing `Dockerfile` builds a lean production image. You'll add a `developm
               path: package.json
 
       db:
-        image: postgres:18-alpine
+        image: postgres:$$postgresImageTag$$
         environment:
           POSTGRES_DB: taskflow
           POSTGRES_USER: postgres
@@ -81,10 +81,10 @@ The existing `Dockerfile` builds a lean production image. You'll add a `developm
           timeout: 5s
           retries: 5
         volumes:
-          - db_data:/var/lib/postgresql/data
+          - db_data:/var/lib/postgresql
 
       adminer:
-        image: adminer
+        image: adminer:$$adminerImageTag$$
         ports:
           - "8081:8080"
         environment:
@@ -114,7 +114,7 @@ The existing `Dockerfile` builds a lean production image. You'll add a `developm
 5. Start the full stack with Compose Watch:
 
     ```bash terminal-id=compose-watch
-    docker compose watch
+    docker compose up --watch
     ```
 
     Compose builds the `development` image (first run takes a moment), starts all three services, and enters watch mode. Once you see `TaskFlow API listening on port 3000`, the environment is ready.

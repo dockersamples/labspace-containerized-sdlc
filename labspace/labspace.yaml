@@ -4,6 +4,7 @@ metadata:
   contentVersion: abcd123 # Will be filled in during CI
 
 title: "The Containerized SDLC: From Local Dev to Production"
+url: http://dockerlabs.xyz
 description: >
   Build a real Node.js API, then containerize every stage of your software development lifecycle —
   local development, integration testing, CI/CD, and Kubernetes deployment.
@@ -41,3 +42,8 @@ services:
     title: Deployed App
     url: http://app.dockerlabs.xyz
     icon: rocket_launch
+
+variables:
+  nodeImageTag: 24-alpine
+  postgresImageTag: 18.3-alpine
+  adminerImageTag: 5.4.2
